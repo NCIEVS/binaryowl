@@ -237,6 +237,12 @@ public class OntologyChangeRecordList implements TimeStampedMetadataChunk {
             public Set<OWLEntity> visit(RemoveImportData data) throws RuntimeException {
                 return Collections.emptySet();
             }
+
+			@Override
+			public Set<OWLEntity> visit(ReplaceOntologyPrefixMappingData romd) {
+				// TODO Auto-generated method stub
+				return romd.getSignature();
+			}
         };
 
         for(OWLOntologyChangeRecord record : changeRecords) {

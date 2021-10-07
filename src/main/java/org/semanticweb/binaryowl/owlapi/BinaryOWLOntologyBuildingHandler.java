@@ -191,4 +191,10 @@ public class BinaryOWLOntologyBuildingHandler implements BinaryOWLOntologyDocume
         importsDeclarations.remove(data.getDeclaration());
         return null;
     }
+
+	@Override
+	public Void visit(ReplaceOntologyPrefixMappingData replaceOntologyPrefixMappingData) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

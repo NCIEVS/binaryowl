@@ -76,4 +76,10 @@ public class OntologyChangeData2OntologyChangeInfoTypeTranslator implements OWLO
     public OntologyChangeDataType visit(RemoveImportData data) throws RuntimeException {
         return OntologyChangeDataType.REMOVE_IMPORT;
     }
+
+	@Override
+	public OntologyChangeDataType visit(ReplaceOntologyPrefixMappingData replaceOntologyPrefixMappingData) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
