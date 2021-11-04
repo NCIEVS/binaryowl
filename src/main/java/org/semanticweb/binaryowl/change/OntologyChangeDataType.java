@@ -71,7 +71,7 @@ public enum OntologyChangeDataType {
     REMOVE_AXIOM(7, RemoveAxiomData.class, new RemoveAxiomDataSerializer()),
 	
 	REPLACE_PREF_MAP(8, ReplaceOntologyPrefixMappingData.class, 
-			new ReplaceOntologyPrefMappingDataSerializer());
+			new ReplaceOntologyPrefixMappingDataSerializer());
 
     
     

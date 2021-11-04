@@ -197,4 +197,10 @@ public class BinaryOWLOntologyBuildingHandler implements BinaryOWLOntologyDocume
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public void handleOntologyDocumentFormat(OWLDocumentFormat docFormat) throws BinaryOWLParseException {
+		ontology.getOWLOntologyManager().setOntologyFormat(ontology, docFormat);
+		
+	}
 }

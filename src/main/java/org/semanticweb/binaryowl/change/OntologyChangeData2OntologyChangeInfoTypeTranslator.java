@@ -80,6 +80,6 @@ public class OntologyChangeData2OntologyChangeInfoTypeTranslator implements OWLO
 	@Override
 	public OntologyChangeDataType visit(ReplaceOntologyPrefixMappingData replaceOntologyPrefixMappingData) {
 		// TODO Auto-generated method stub
-		return null;
+		return OntologyChangeDataType.REPLACE_PREF_MAP;
 	}
 }

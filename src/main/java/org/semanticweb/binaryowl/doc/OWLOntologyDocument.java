@@ -6,6 +6,6 @@ package org.semanticweb.binaryowl.doc;
  * Bio-Medical Informatics Research Group<br>
  * Date: 23/07/2013
  */
-public interface OWLOntologyDocument extends HasOntologyID, HasImportsDeclarations, HasAnnotations, HasAxioms, HasSignature {
+public interface OWLOntologyDocument extends HasOntologyID, HasImportsDeclarations, HasDocumentFormat, HasAnnotations, HasAxioms, HasSignature {
 
 }

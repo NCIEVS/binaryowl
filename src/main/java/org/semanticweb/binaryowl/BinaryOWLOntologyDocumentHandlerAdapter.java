@@ -3,6 +3,7 @@ package org.semanticweb.binaryowl;
 import org.semanticweb.binaryowl.change.OntologyChangeDataList;
 import org.semanticweb.owlapi.model.OWLAnnotation;
 import org.semanticweb.owlapi.model.OWLAxiom;
+import org.semanticweb.owlapi.model.OWLDocumentFormat;
 import org.semanticweb.owlapi.model.OWLImportsDeclaration;
 import org.semanticweb.owlapi.model.OWLOntologyID;
 
@@ -67,4 +68,10 @@ public class BinaryOWLOntologyDocumentHandlerAdapter<E extends Throwable> implem
     @Override
     public void handleChanges(OntologyChangeDataList changesList) {
     }
+
+	@Override
+	public void handleOntologyDocumentFormat(OWLDocumentFormat docFormat) throws E {
+		// TODO Auto-generated method stub
+		
+	}
 }

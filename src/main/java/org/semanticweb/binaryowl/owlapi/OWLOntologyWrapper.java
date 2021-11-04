@@ -68,4 +68,10 @@ public class OWLOntologyWrapper implements OWLOntologyDocument {
     public Set<OWLDatatype> getDatatypesInSignature() {
         return delegate.getDatatypesInSignature();
     }
+
+	@Override
+	public OWLDocumentFormat getFormat() {
+		// TODO Auto-generated method stub
+		return delegate.getFormat();
+	}
 }

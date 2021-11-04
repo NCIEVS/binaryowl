@@ -13,6 +13,7 @@ import org.semanticweb.binaryowl.lookup.LiteralLookupTable;
 import org.semanticweb.binaryowl.lookup.LookupTable;
 import org.semanticweb.binaryowl.owlobject.serializer.BinaryOWLImportsDeclarationSet;
 import org.semanticweb.binaryowl.owlobject.serializer.BinaryOWLOntologyID;
+import org.semanticweb.binaryowl.owlobject.serializer.OWLOntologyPrefMap;
 import org.semanticweb.binaryowl.serializer.BinaryOWLDocumentBodySerializer;
 import org.semanticweb.binaryowl.stream.BinaryOWLInputStream;
 import org.semanticweb.binaryowl.stream.BinaryOWLOutputStream;
@@ -20,6 +21,7 @@ import org.semanticweb.owlapi.model.AxiomType;
 import org.semanticweb.owlapi.model.OWLAnnotation;
 import org.semanticweb.owlapi.model.OWLAxiom;
 import org.semanticweb.owlapi.model.OWLDataFactory;
+import org.semanticweb.owlapi.model.OWLDocumentFormat;
 import org.semanticweb.owlapi.model.OWLImportsDeclaration;
 import org.semanticweb.owlapi.model.OWLOntologyID;
 import org.semanticweb.owlapi.model.UnloadableImportException;
@@ -68,6 +70,11 @@ public class BinaryOWLV1DocumentBodySerializer implements BinaryOWLDocumentBodyS
         BinaryOWLImportsDeclarationSet importsDeclarationSet = new BinaryOWLImportsDeclarationSet(inputStream);
         Set<OWLImportsDeclaration> importsDeclarations = importsDeclarationSet.getImportsDeclarations();
         handler.handleImportsDeclarations(importsDeclarations);
+        
+        // OWL Document Format
+        OWLOntologyPrefMap prefMap = new OWLOntologyPrefMap(inputStream);
+        OWLDocumentFormat docFormat = prefMap.getFormat();
+        handler.handleOntologyDocumentFormat(docFormat);
 
         // IRI Table
         IRILookupTable iriLookupTable = new IRILookupTable(dis);
@@ -128,6 +135,10 @@ public class BinaryOWLV1DocumentBodySerializer implements BinaryOWLDocumentBodyS
         // Imports
         BinaryOWLImportsDeclarationSet importsDeclarationSet = new BinaryOWLImportsDeclarationSet(doc.getImportsDeclarations());
         importsDeclarationSet.write(nonLookupTableOutputStream);
+        
+        // DocumentFormat
+        OWLOntologyPrefMap docFormat = new OWLOntologyPrefMap(doc.getFormat());
+        docFormat.write(nonLookupTableOutputStream);
 
         // IRI Table
         IRILookupTable iriLookupTable = new IRILookupTable(doc);

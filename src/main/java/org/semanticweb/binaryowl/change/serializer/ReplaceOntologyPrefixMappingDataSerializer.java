@@ -40,13 +40,22 @@
 package org.semanticweb.binaryowl.change.serializer;
 
 import org.semanticweb.binaryowl.BinaryOWLParseException;
+import org.semanticweb.binaryowl.owlobject.serializer.IRISerializer;
 import org.semanticweb.binaryowl.owlobject.serializer.OWLAnnotationSerializer;
 import org.semanticweb.binaryowl.stream.BinaryOWLInputStream;
 import org.semanticweb.binaryowl.stream.BinaryOWLOutputStream;
 import org.semanticweb.owlapi.change.AddOntologyAnnotationData;
+import org.semanticweb.owlapi.change.ReplaceOntologyPrefixMappingData;
+import org.semanticweb.owlapi.formats.PrefixDocumentFormat;
+import org.semanticweb.owlapi.formats.PrefixDocumentFormatImpl;
+import org.semanticweb.owlapi.model.IRI;
 import org.semanticweb.owlapi.model.OWLAnnotation;
+import org.semanticweb.owlapi.model.OWLDocumentFormat;
+import org.semanticweb.owlapi.model.PrefixManager;
+import org.semanticweb.owlapi.util.DefaultPrefixManager;
 
 import java.io.IOException;
+import java.util.Map;
 
 /**
  * Author: Matthew Horridge<br>
@@ -54,18 +63,41 @@ import java.io.IOException;
  * Bio-Medical Informatics Research Group<br>
  * Date: 27/04/2012
  */
-public class ReplaceOntologyPrefixMappingDataSerializer extends OntologyChangeDataSerializer<AddOntologyAnnotationData> {
+public class ReplaceOntologyPrefixMappingDataSerializer extends OntologyChangeDataSerializer<ReplaceOntologyPrefixMappingData> {
 
     @Override
-    public void write(AddOntologyAnnotationData recordData, BinaryOWLOutputStream outputStream) throws IOException {
-        OWLAnnotationSerializer serializer = new OWLAnnotationSerializer();
-        serializer.write(recordData.getAnnotation(), outputStream);
+    public void write(ReplaceOntologyPrefixMappingData recordData, BinaryOWLOutputStream os) throws IOException {
+    	OWLDocumentFormat doc_format = recordData.getDocumentFormat();
+    	
+    	if (doc_format.isPrefixOWLDocumentFormat()) {
+    		PrefixDocumentFormat df = doc_format.asPrefixOWLDocumentFormat();
+    		Map<String, String> pmap = df.getPrefixName2PrefixMap();
+    		
+    		os.writeInt(pmap.size());
+    		for(String k : pmap.keySet()) {
+    			String v = pmap.get(k);
+    			IRI iri = IRI.create(v);
+    			os.writeUTF(k);
+    			os.writeIRI(iri);
+    		}
+    	} 
     }
 
     @Override
-    public AddOntologyAnnotationData read(BinaryOWLInputStream inputStream) throws IOException, BinaryOWLParseException {
-        OWLAnnotationSerializer serializer = new OWLAnnotationSerializer();
-        OWLAnnotation annotation = serializer.read(inputStream);
-        return new AddOntologyAnnotationData(annotation);
+    public ReplaceOntologyPrefixMappingData read(BinaryOWLInputStream is) throws IOException, BinaryOWLParseException {
+    	int size = is.readInt();
+    	PrefixManager pm = new DefaultPrefixManager();
+    	
+    	for(int i = 0; i < size; i++) {
+    		
+    		String k = is.readUTF();
+    		IRISerializer serializer = new IRISerializer();
+    		IRI iri = serializer.read(is);
+    		String v = iri.toString();
+    		
+    		pm.setPrefix(k, v);
+    	}
+    	
+    	return new ReplaceOntologyPrefixMappingData(new PrefixDocumentFormatImpl(pm));
     }
 }

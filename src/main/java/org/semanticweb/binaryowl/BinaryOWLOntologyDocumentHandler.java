@@ -2,6 +2,7 @@ package org.semanticweb.binaryowl;
 
 import org.semanticweb.owlapi.model.OWLAnnotation;
 import org.semanticweb.owlapi.model.OWLAxiom;
+import org.semanticweb.owlapi.model.OWLDocumentFormat;
 import org.semanticweb.owlapi.model.OWLImportsDeclaration;
 import org.semanticweb.owlapi.model.OWLOntologyID;
 
@@ -36,6 +37,8 @@ public interface BinaryOWLOntologyDocumentHandler<E extends Throwable> extends B
     void handleOntologyID(OWLOntologyID ontologyID) throws E;
 
     void handleImportsDeclarations(Set<OWLImportsDeclaration> importsDeclarations) throws E;
+    
+    void handleOntologyDocumentFormat(OWLDocumentFormat docFormat) throws E;
 
     void handleOntologyAnnotations(Set<OWLAnnotation> annotations) throws E;
 
