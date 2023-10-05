@@ -54,7 +54,7 @@
     <dependencies>
         <dependency>
             <groupId>net.sourceforge.owlapi</groupId>
-            <artifactId>owlapi-osgidistribution</artifactId>
+            <artifactId>owlapi-distribution</artifactId>
             <version>5.1.6-SNAPSHOT</version>
         </dependency>
         <dependency>
@@ -145,6 +145,7 @@
             </plugin>
 
             <!-- We need to configure the Javadoc Plugin for deploying the Javadocs -->
+           <!--
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
@@ -161,6 +162,7 @@
                     </execution>
                 </executions>
             </plugin>
+            -->
 
             <!--&lt;!&ndash; The Assembly Plugin allows providing an additional single-jar build. &ndash;&gt;-->
             <!--<plugin>-->
