@@ -54,8 +54,31 @@
     <dependencies>
         <dependency>
             <groupId>net.sourceforge.owlapi</groupId>
-            <artifactId>owlapi-distribution</artifactId>
+            <artifactId>owlapi-api</artifactId>
             <version>5.1.6-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sourceforge.owlapi</groupId>
+            <artifactId>owlapi-impl</artifactId>
+            <version>5.1.6-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sourceforge.owlapi</groupId>
+            <artifactId>owlapi-parsers</artifactId>
+            <version>5.1.6-SNAPSHOT</version>
+        </dependency>
+        <!-- binaryowl's BinaryOWLOntologyDocumentParserFactory references a rio format factory -->
+        <dependency>
+            <groupId>net.sourceforge.owlapi</groupId>
+            <artifactId>owlapi-rio</artifactId>
+            <version>5.1.6-SNAPSHOT</version>
+        </dependency>
+        <!-- test only: binaryowl's own tests use OWLManager + RDF/XML loading -->
+        <dependency>
+            <groupId>net.sourceforge.owlapi</groupId>
+            <artifactId>owlapi-apibinding</artifactId>
+            <version>5.1.6-SNAPSHOT</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>

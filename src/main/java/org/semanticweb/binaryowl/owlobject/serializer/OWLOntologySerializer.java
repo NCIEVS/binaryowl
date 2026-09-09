@@ -43,12 +43,17 @@ import com.google.common.base.Optional;
 import org.semanticweb.binaryowl.BinaryOWLParseException;
 import org.semanticweb.binaryowl.stream.BinaryOWLInputStream;
 import org.semanticweb.binaryowl.stream.BinaryOWLOutputStream;
-import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.model.*;
+
+import uk.ac.manchester.cs.owl.owlapi.OWLDataFactoryImpl;
+import uk.ac.manchester.cs.owl.owlapi.OWLOntologyFactoryImpl;
+import uk.ac.manchester.cs.owl.owlapi.OWLOntologyImpl;
+import uk.ac.manchester.cs.owl.owlapi.OWLOntologyManagerImpl;
 
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 /**
  * Author: Matthew Horridge<br>
@@ -106,7 +111,11 @@ public class OWLOntologySerializer extends OWLObjectSerializer<OWLOntology> {
             Set<OWLAnnotation> annotations = inputStream.readOWLObjects();
             Set<OWLAxiom> axioms = inputStream.readOWLObjects();
 
-            OWLOntologyManager manager = OWLManager.createOWLOntologyManager();
+            // manager bootstrapped by hand so binaryowl needs api+impl, not apibinding
+            OWLOntologyManager manager = new OWLOntologyManagerImpl(
+                    new OWLDataFactoryImpl(), new ReentrantReadWriteLock());
+            manager.getOntologyFactories().set(new OWLOntologyFactoryImpl(
+                    (om, oid) -> new OWLOntologyImpl(om, oid)));
             OWLOntology ontology = manager.createOntology(id);
             for(IRI importedIRI: importDecls) {
                 OWLImportsDeclaration importDecl = manager.getOWLDataFactory().getOWLImportsDeclaration(importedIRI);
