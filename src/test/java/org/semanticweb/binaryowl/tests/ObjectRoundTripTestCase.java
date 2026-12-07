@@ -599,12 +599,16 @@ public class ObjectRoundTripTestCase {
         OWLAnnotation anno = owlDataFactory.getOWLAnnotation(L, A.getIRI());
         man.applyChange(new AddOntologyAnnotation(ont, anno));
 
+        // Ontology IRIs are absolute in practice; OWL API 5 rewrites relative ones (e.g. <A>) on load.
+        IRI ontIri = IRI.create("http://example.org/ontology");
+        IRI versionIri = IRI.create("http://example.org/ontology/1.0");
+
         // IRI
-        man.applyChange(new SetOntologyID(ont, A.getIRI()));
+        man.applyChange(new SetOntologyID(ont, ontIri));
         roundTrip(ont);
 
         // IRI + Version IRI
-        man.applyChange(new SetOntologyID(ont, new OWLOntologyID(A.getIRI(), B.getIRI())));
+        man.applyChange(new SetOntologyID(ont, new OWLOntologyID(ontIri, versionIri)));
         roundTrip(ont);
     }
 

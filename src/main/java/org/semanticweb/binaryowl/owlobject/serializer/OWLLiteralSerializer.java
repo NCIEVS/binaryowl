@@ -159,7 +159,8 @@ public class OWLLiteralSerializer extends OWLObjectSerializer<OWLLiteral> {
             outputStream.writeBoolean(literal.parseBoolean());
             return;
         }
-        else if (literal.isRDFPlainLiteral()) {
+        // OWL API 5 types language-tagged literals as rdf:langString, which is not an "RDF plain literal".
+        else if (literal.isRDFPlainLiteral() || literal.hasLang()) {
             outputStream.writeByte(RDF_PLAIN_LITERAL_MARKER);
             if (literal.hasLang()) {
                 outputStream.write(LANG_MARKER);

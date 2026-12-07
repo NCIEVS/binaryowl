@@ -284,7 +284,8 @@ public class LiteralLookupTable {
             os.writeBoolean(literal.parseBoolean());
             return;
         }
-        else if (literal.isRDFPlainLiteral()) {
+        // OWL API 5 types language-tagged literals as rdf:langString, which is not an "RDF plain literal".
+        else if (literal.isRDFPlainLiteral() || literal.hasLang()) {
             os.write(RDF_PLAIN_LITERAL_MARKER);
             if (literal.hasLang()) {
                 os.write(LANG_MARKER);
